@@ -1,0 +1,894 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "leaflet/dist/leaflet.css";
+
+/* =========================================
+   1. LIGHT THEME DEFINITIONS
+   ========================================= */
+:root {
+  /* --- PRIMARY (Navy Blue) --- */
+  /* Used for: Text, Buttons, Key UI elements */
+  /* Matches 900 */
+  --primary-main: #0f2a60; /* Matches 900 */
+  --primary-800: #273f70;
+  --primary-700: #3f5580;
+  --primary-600: #576a90;
+  --primary-500: #6f7fa0;
+  --primary-400: #8795b0;
+  --primary-300: #9faabf;
+  --primary-200: #b7bfcf;
+  --primary-100: #cfd4df;
+  --primary-50: #e7eaef;
+
+  /* --- SECONDARY (Orange) --- */
+  /* Used for: Highlights, CTAs */
+  --secondary-main: #ef7c00; /* Matches 900 */
+  --secondary-800: #f1891a;
+  --secondary-700: #f29633;
+  --secondary-600: #f4a34d;
+  --secondary-500: #f5b066;
+  --secondary-400: #f7be80;
+  --secondary-300: #f9cb99;
+  --secondary-200: #fad8b3;
+  --secondary-100: #fce5cc;
+  --secondary-50: #fdf2e6;
+
+  /* --- GREY (Neutral) --- */
+  /* Used for: Borders, Text, Subtitles */
+  --grey-900: #131927;
+  --grey-800: #212936;
+  --grey-700: #394050;
+  --grey-600: #4d5461;
+  --grey-500: #6d717f;
+  --grey-400: #9ea2ae;
+  --grey-300: #d2d5db;
+  --grey-200: #e5e7ea;
+  --grey-100: #f3f4f6;
+  --grey-50: #f9fafb;
+
+  /* --- SEMANTIC: SUCCESS (Green) --- */
+  --success-500: #16a34a; /* Bright Green for Text/Icons */
+  --success-400: #22c55e;
+  --success-300: #4ade80;
+  --success-200: #86efac;
+  --success-100: #bbf7d0;
+  --success-50: #dcfce7;
+
+  /* --- SEMANTIC: WARNING (Orange/Yellow) --- */
+  --warning-500: #ea580c;
+  --warning-400: #f97316;
+  --warning-300: #fb923c;
+  --warning-200: #f5a766;
+  --warning-100: #fdba74;
+  --warning-50: #ffedd5;
+
+  /* --- SEMANTIC: ERROR (Red) --- */
+  --error-500: #dc2626;
+  --error-400: #ef4444;
+  --error-300: #f87171;
+  --error-200: #fca5a5;
+  --error-100: #fecaca;
+  --error-50: #fee2e2;
+
+  /* --- BACKGROUNDS --- */
+  /* Specific neutral backgrounds from your design */
+  --background-200: #f1f5f9;
+  --background-100: #fafaf9;
+  --background-50: #f9fafb;
+
+  /* --- BASE COLORS --- */
+  --white-main: #ffffff;
+}
+
+/* =========================================
+   2. DARK THEME DEFINITIONS (Inverted)
+   ========================================= */
+.dark {
+  /* --- PRIMARY (Cyan/Blue) --- */
+  /* Inverted: 900 is bright (text/main), 50 is dark (backgrounds) */
+  --primary-main: #38bdf8; /* Matches 900 */
+  --primary-800: #0ea5e9;
+  --primary-700: #0284c7;
+  --primary-600: #0369a1;
+  --primary-500: #075985;
+  --primary-400: #054c72;
+  --primary-300: #034365;
+  --primary-200: #003957;
+  --primary-100: #00324d;
+  --primary-50: #002a41;
+
+  /* --- SECONDARY (Orange) --- */
+  /* Inverted: 900 is bright, 50 is dark brown */
+  --secondary-main: #ef7c00; /* Matches 900 */
+  --secondary-800: #ffa324;
+  --secondary-700: #f2910f;
+  --secondary-600: #e58400;
+  --secondary-500: #cc7500;
+  --secondary-400: #b36600;
+  --secondary-300: #9a5700;
+  --secondary-200: #804800;
+  --secondary-100: #663900;
+  --secondary-50: #4a2a00;
+
+  /* --- GREY (Neutral Inverted) --- */
+  /* 900 becomes Whiteish, 50 becomes Blackish */
+  --grey-900: #f9fafb;
+  --grey-800: #f3f4f6;
+  --grey-700: #e5e7ea;
+  --grey-600: #d2d5db;
+  --grey-500: #9ea2ae;
+  --grey-400: #6d717f;
+  --grey-300: #4d5461;
+  --grey-200: #394050;
+  --grey-100: #212936;
+  --grey-50: #131927;
+
+  /* --- SEMANTIC: SUCCESS (Inverted) --- */
+  --success-500: #16a34a; /* Bright Green for Text/Icons */
+  --success-400: #22c55e;
+  --success-300: #4ade80;
+  --success-200: #86efac;
+  --success-100: #bbf7d0;
+  --success-50: #dcfce7;
+
+  /* --- SEMANTIC: WARNING (Inverted) --- */
+
+  --warning-500: #ea580c;
+  --warning-400: #f97316;
+  --warning-300: #fb923c;
+  --warning-200: #f5a766;
+  --warning-100: #fdba74;
+  --warning-50: #ffedd5; /* Very Dark Orange Background */
+
+  /* --- SEMANTIC: ERROR (Inverted) --- */
+
+  --error-500: #dc2626;
+  --error-400: #ef4444;
+  --error-300: #f87171;
+  --error-200: #fca5a5;
+  --error-100: #fecaca;
+  --error-50: #fee2e2; /* Very Dark Red Background */
+
+  --background-200: #2a3448;
+  --background-100: #1c2437;
+  --background-50: #0f172a;
+
+  /* --- BASE COLORS --- */
+  --white-main: #262626;
+}
+
+/* =========================================
+   3. TAILWIND THEME CONFIGURATION
+   ========================================= */
+@theme {
+  /* Font Family Configuration */
+  /* Using Vazirmatn as fallback until Noora-FD is added */
+  --font-sans:
+    "Vazirmatn", "Tahoma", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-noora: "Vazirmatn", "Tahoma", sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-main: var(--primary-main, #0f2a60);
+  --color-primary-800: var(--primary-800, #273f70);
+  --color-primary-700: var(--primary-700, #3f5580);
+  --color-primary-600: var(--primary-600, #576a90);
+  --color-primary-500: var(--primary-500, #6f7fa0);
+  --color-primary-400: var(--primary-400, #8795b0);
+  --color-primary-300: var(--primary-300, #9faabf);
+  --color-primary-200: var(--primary-200, #b7bfcf);
+  --color-primary-100: var(--primary-100, #cfd4df);
+  --color-primary-50: var(--primary-50, #e7eaef);
+
+  --color-secondary-main: var(--secondary-main, #ef7c00);
+  --color-secondary-800: var(--secondary-800, #f1891a);
+  --color-secondary-700: var(--secondary-700, #f29633);
+  --color-secondary-600: var(--secondary-600, #f4a34d);
+  --color-secondary-500: var(--secondary-500, #f5b066);
+  --color-secondary-400: var(--secondary-400, #f7be80);
+  --color-secondary-300: var(--secondary-300, #f9cb99);
+  --color-secondary-200: var(--secondary-200, #fad8b3);
+  --color-secondary-100: var(--secondary-100, #fce5cc);
+  --color-secondary-50: var(--secondary-50, #fdf2e6);
+
+  --color-grey-900: var(--grey-900, #131927);
+  --color-grey-800: var(--grey-800, #212936);
+  --color-grey-700: var(--grey-700, #394050);
+  --color-grey-600: var(--grey-600, #4d5461);
+  --color-grey-500: var(--grey-500, #6d717f);
+  --color-grey-400: var(--grey-400, #9ea2ae);
+  --color-grey-300: var(--grey-300, #d2d5db);
+  --color-grey-200: var(--grey-200, #e5e7ea);
+  --color-grey-100: var(--grey-100, #f3f4f6);
+  --color-grey-50: var(--grey-50, #f9fafb);
+
+  --color-success-500: var(--success-500, #16a34a);
+  --color-success-400: var(--success-400, #22c55e);
+  --color-success-300: var(--success-300, #4ade80);
+  --color-success-200: var(--success-200, #86efac);
+  --color-success-100: var(--success-100, #bbf7d0);
+  --color-success-50: var(--success-50, #dcfce7);
+
+  --color-warning-500: var(--warning-500, #ea580c);
+  --color-warning-400: var(--warning-400, #f97316);
+  --color-warning-300: var(--warning-300, #fb923c);
+  --color-warning-200: var(--warning-200, #f5a766);
+  --color-warning-100: var(--warning-100, #fdba74);
+  --color-warning-50: var(--warning-50, #ffedd5);
+
+  --color-error-500: var(--error-500, #dc2626);
+  --color-error-400: var(--error-400, #ef4444);
+  --color-error-300: var(--error-300, #f87171);
+  --color-error-200: var(--error-200, #fca5a5);
+  --color-error-100: var(--error-100, #fecaca);
+  --color-error-50: var(--error-50, #fee2e2);
+
+  --color-background-200: var(--background-200, #f1f5f9);
+  --color-background-100: var(--background-100, #fafaf9);
+  --color-background-50: var(--background-50, #f9fafb);
+
+  /* Base Colors */
+  --color-white-main: var(--white-main, #ffffff);
+
+  --animate-collapsible-down: collapsible-down 0.2s ease-out;
+  --animate-collapsible-up: collapsible-up 0.2s ease-out;
+
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+      opacity: 1;
+    }
+  }
+
+  @keyframes collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height);
+      opacity: 1;
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
+}
+
+@import "../styles/typography.css";
+
+@keyframes fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-fill {
+  animation: fill linear forwards;
+}
+
+@keyframes collapsible-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+
+@keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes border-fill {
+  0% {
+    height: 0;
+  }
+  100% {
+    height: 100%;
+  }
+}
+
+.border-fill-animation {
+  position: relative;
+}
+
+.border-fill-animation::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2px;
+  height: 0;
+  background-color: var(--secondary-main);
+}
+
+.border-fill-animation:hover::before {
+  animation: border-fill 2.6s ease-in-out infinite;
+}
+
+/* Active border animation - for menu items that are currently active */
+.border-fill-active {
+  position: relative;
+}
+
+.border-fill-active::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 4px;
+  height: 0;
+  background-color: var(--secondary-main);
+  animation: border-fill 2.6s ease-in-out infinite;
+  border-radius: 0 10px 10px 0;
+}
+
+/* =========================================
+   SEAMLESS MARQUEE ANIMATIONS
+   ========================================= */
+
+/* Left side - continuous scroll left to right */
+/* Images come from left and move to right */
+/* With 4 duplicate sets (32 images total), move exactly 25% (8 images = one set) for seamless loop */
+@keyframes marquee-left-seamless {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(500%);
+  }
+}
+
+.animate-marquee-left-seamless {
+  animation: marquee-left-seamless 30s linear infinite;
+  will-change: transform;
+  display: flex;
+}
+
+/* Right side - continuous scroll right to left */
+/* Images come from right and move to left */
+/* With 4 duplicate sets (32 images total), move exactly 25% (8 images = one set) for seamless loop */
+@keyframes marquee-right-seamless {
+  0% {
+    transform: translateX(500%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-right-seamless {
+  animation: marquee-right-seamless 30s linear infinite;
+  will-change: transform;
+  display: flex;
+}
+
+/* Pause animation on hover (optional) */
+.animate-marquee-left-seamless:hover,
+.animate-marquee-right-seamless:hover {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   CUSTOMERS SECTION MARQUEE ANIMATIONS
+   ========================================= */
+
+/* Left side - continuous scroll left to right for customers */
+@keyframes marquee-customers-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-25%);
+  }
+}
+
+.animate-marquee-customers-left {
+  animation: marquee-customers-left 30s linear infinite;
+  will-change: transform;
+  display: flex;
+}
+
+/* Right side - continuous scroll right to left for customers */
+@keyframes marquee-customers-right {
+  0% {
+    transform: translateX(-25%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-customers-right {
+  animation: marquee-customers-right 30s linear infinite;
+  will-change: transform;
+  display: flex;
+}
+
+/* Button shine animation */
+@keyframes button-shine {
+  0% {
+    left: -167px;
+  }
+  50%,
+  100% {
+    left: calc(100% + 167px);
+  }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  width: 167px;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(
+    83.88deg,
+    rgba(255, 254, 239, 0) -1.08%,
+    rgba(255, 254, 239, 0.5) 28.06%,
+    #fffeef 48.04%,
+    rgba(255, 254, 239, 0.5) 72.79%,
+    rgba(255, 254, 239, 0) 99.65%
+  );
+  opacity: 0.5;
+  animation: button-shine 3s ease-in-out infinite;
+}
+
+/* Feature button gradient background */
+.btn-feature-gradient {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #0f2a60 !important;
+}
+/* cards animation border  */
+@keyframes border-spin {
+  0% {
+    --angle: 0deg;
+  }
+  100% {
+    --angle: 360deg;
+  }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* =========================================
+   SCROLL ANIMATIONS
+   ========================================= */
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide up animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale in animation */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide up with scale */
+@keyframes slideUpScale {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Slide from right with rotation */
+@keyframes slideRightRotate {
+  from {
+    opacity: 0;
+    transform: translateX(50px) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+/* Slide from left with blur */
+@keyframes slideLeftBlur {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* Scale with bounce */
+@keyframes scaleBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fade with slide up and scale */
+@keyframes fadeSlideScale {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Slide from bottom with fade */
+@keyframes slideBottomFade {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Rotate and scale in */
+@keyframes rotateScale {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Zoom in with fade */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scroll animation classes */
+.scroll-animate {
+  opacity: 0;
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+
+/* When animation class is added, trigger the animation */
+.scroll-animate.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.scroll-animate.animate-slide-up {
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+.scroll-animate.animate-slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.scroll-animate.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.scroll-animate.animate-scale-in {
+  animation: scaleIn 0.8s ease-out forwards;
+}
+
+.scroll-animate.animate-slide-up-scale {
+  animation: slideUpScale 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.scroll-animate.animate-slide-right-rotate {
+  animation: slideRightRotate 0.8s ease-out forwards;
+}
+
+.scroll-animate.animate-slide-left-blur {
+  animation: slideLeftBlur 0.9s ease-out forwards;
+}
+
+.scroll-animate.animate-scale-bounce {
+  animation: scaleBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.scroll-animate.animate-fade-slide-scale {
+  animation: fadeSlideScale 0.9s ease-out forwards;
+}
+
+.scroll-animate.animate-slide-bottom-fade {
+  animation: slideBottomFade 0.8s ease-out forwards;
+}
+
+.scroll-animate.animate-rotate-scale {
+  animation: rotateScale 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.scroll-animate.animate-zoom-in {
+  animation: zoomIn 0.8s ease-out forwards;
+}
+
+/* Reset animation when class is removed */
+.scroll-animate:not(.animate-fade-in):not(.animate-slide-up):not(
+    .animate-slide-in-left
+  ):not(.animate-slide-in-right):not(.animate-scale-in):not(
+    .animate-slide-up-scale
+  ):not(.animate-slide-right-rotate):not(.animate-slide-left-blur):not(
+    .animate-scale-bounce
+  ):not(.animate-fade-slide-scale):not(.animate-slide-bottom-fade):not(
+    .animate-rotate-scale
+  ):not(.animate-zoom-in) {
+  animation: none;
+  opacity: 0;
+}
+
+/* =========================================
+   ACCORDION ANIMATIONS
+   ========================================= */
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Accordion content fade-in animations */
+[data-slot="accordion-item"][data-state="open"] .accordion-content-inner {
+  opacity: 1;
+}
+
+[data-slot="accordion-item"][data-state="open"] .accordion-divider {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out 0.1s;
+}
+
+[data-slot="accordion-item"][data-state="open"] .accordion-text {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out 0.15s;
+}
+
+[data-slot="accordion-item"][data-state="closed"] .accordion-content-inner,
+[data-slot="accordion-item"][data-state="closed"] .accordion-divider,
+[data-slot="accordion-item"][data-state="closed"] .accordion-text {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Initial state - hidden until opened */
+.accordion-content-inner,
+.accordion-divider,
+.accordion-text {
+  opacity: 0;
+}
+
+/* Accordion icon rotation */
+[data-slot="accordion-item"][data-state="open"]
+  [data-slot="accordion-trigger"]
+  svg {
+  transform: rotate(0deg) !important;
+}
+
+[data-slot="accordion-item"][data-state="closed"]
+  [data-slot="accordion-trigger"]
+  svg {
+  transform: rotate(180deg) !important;
+}
+
+/* Prevent layout shift from scrollbar */
+html {
+  overflow-y: scroll; /* Always show scrollbar space */
+  scroll-behavior: smooth;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.card-animate {
+  animation: fadeSlideIn 0.5s ease-out forwards;
+}
+
+.card-title-animate {
+  animation: fadeSlideIn 0.5s ease-out 0.1s forwards;
+  opacity: 0;
+}
+
+.card-desc-animate {
+  animation: fadeSlideIn 0.5s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.card-button-animate {
+  animation: fadeZoomIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+/* Accordion animations - more specific selectors */
+.accordion-content,
+[data-accordion-content] {
+  overflow: hidden;
+}
+
+.accordion-content[data-state="open"],
+[data-accordion-content][data-state="open"] {
+  animation: accordion-down 0.3s ease-out;
+}
+
+.accordion-content[data-state="closed"],
+[data-accordion-content][data-state="closed"] {
+  animation: accordion-up 0.3s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Fix NavigationMenu hover gap issue */
+[data-radix-navigation-menu-viewport] {
+  pointer-events: auto;
+}
+
+/* Add invisible hover bridge between trigger and content */
+.navigation-menu-triggers::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 20px;
+  pointer-events: auto;
+}
+
+/* Ensure smooth transition without gap */
+[data-state="open"] > .navigation-menu-triggers::after {
+  display: block;
+}

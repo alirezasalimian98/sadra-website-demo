@@ -1,0 +1,350 @@
+@layer components {
+  /* =========================================
+     TYPOGRAPHY DESIGN SYSTEM - Based on Figma
+     Font: Noora-FD (Primary), Inter (Secondary)
+     ========================================= */
+
+  /* =========================================
+     1. HEADINGS (H1-H5) - Responsive
+     Font: Noora-FD, Weight: 600 (Semi Bold)
+     ========================================= */
+
+  /* H1 - Desktop: 36/56, Tablet: 32/52, Mobile: 28/48 */
+  .h1 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 36px;
+    line-height: 56px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .h1 {
+      font-size: 32px;
+      line-height: 52px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .h1 {
+      font-size: 28px;
+      line-height: 48px;
+    }
+  }
+
+  /* H2 - Desktop: 28/44, Tablet: 26/42, Mobile: 24/40 */
+  .h2 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 28px;
+    line-height: 44px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .h2 {
+      font-size: 26px;
+      line-height: 42px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .h2 {
+      font-size: 24px;
+      line-height: 40px;
+    }
+  }
+
+  /* H3 - Desktop: 24/38, Tablet: 22/36, Mobile: 22/34 */
+  .h3 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 24px;
+    line-height: 38px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .h3 {
+      font-size: 22px;
+      line-height: 36px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .h3 {
+      font-size: 22px;
+      line-height: 34px;
+    }
+  }
+
+  /* H4 - 20/32 */
+  .h4 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 20px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+
+  /* H5 - 16/28 */
+  .h5 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+
+  /* =========================================
+     2. BODY TEXT (B1-B4)
+     Font: Noora-FD (B1-B3), Inter (B4)
+     ========================================= */
+
+  /* B1 - 16/30, Regular (400) */
+  .body-1 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 16px;
+    line-height: 30px;
+    font-weight: 400;
+  }
+
+  /* B2 - 16/30, Medium (500) */
+  .body-2 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 16px;
+    line-height: 30px;
+    font-weight: 500;
+  }
+
+  /* B3 - 14/24, Regular (400) */
+  .body-3 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+
+  /* B4 - 14/20, Medium (500) - Uses Inter */
+  .body-4 {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+
+  /* =========================================
+     3. CAPTIONS (C1-C3)
+     Font: Noora-FD
+     ========================================= */
+
+  /* C1 - 12/16, Regular (400) */
+  .caption-1 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+
+  /* C2 - 12/16, Medium (500) */
+  .caption-2 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  /* C3 - 10/14, Medium (500) */
+  .caption-3 {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+
+  /* =========================================
+     4. LABEL
+     Font: Noora-FD, 12/16, Medium, UPPERCASE
+     ========================================= */
+
+  .label {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  /* =========================================
+     5. BUTTON TYPOGRAPHY
+     Font: Noora-FD, Weight: 500 (Medium)
+     ========================================= */
+
+  /* Button Giant - 18/24 */
+  .btn-text-giant {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
+  }
+
+  /* Button Large - 16/20 */
+  .btn-text-lg {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+
+  /* Button Medium - 14/16 */
+  .btn-text-md {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  /* Button Small - 12/16 */
+  .btn-text-sm {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  /* =========================================
+     6. LEGACY ALIASES (for backward compatibility)
+     Maps old class names to new system
+     ========================================= */
+
+  .h1-display {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 36px;
+    line-height: 56px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .h1-display {
+      font-size: 32px;
+      line-height: 52px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .h1-display {
+      font-size: 28px;
+      line-height: 48px;
+    }
+  }
+
+  .h2-display {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 28px;
+    line-height: 44px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .h2-display {
+      font-size: 26px;
+      line-height: 42px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .h2-display {
+      font-size: 24px;
+      line-height: 40px;
+    }
+  }
+
+  .h3-display {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 24px;
+    line-height: 38px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .h3-display {
+      font-size: 22px;
+      line-height: 36px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .h3-display {
+      font-size: 22px;
+      line-height: 34px;
+    }
+  }
+
+  .h4-display {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 20px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+
+  .h4-alt-display {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+
+  /* Legacy body classes */
+  .body-lg-regular {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 16px;
+    line-height: 30px;
+    font-weight: 400;
+  }
+
+  .body-md-regular {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 16px;
+    line-height: 26px;
+    font-weight: 400;
+  }
+
+  .body-sm-regular {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+
+  .body-xs-medium {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 500;
+  }
+
+  /* Legacy caption classes */
+  .caption-lg-regular {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+
+  .caption-md-medium {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  .caption-sm-medium {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+
+  .label-medium {
+    font-family: var(--font-noora), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+}
