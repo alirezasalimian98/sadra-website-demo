@@ -269,7 +269,7 @@ export function CustomersOpinionsSection() {
                     key={dotIndex}
                     onClick={() => setCurrentIndex(dotIndex)}
                     className={cn(
-                      "transition-all duration-300",
+                      "transition-all duration-300 cursor-pointer",
                       isActive
                         ? "w-[21px] h-2 bg-secondary-main rounded"
                         : "w-2 h-2 bg-grey-300 rounded-full"

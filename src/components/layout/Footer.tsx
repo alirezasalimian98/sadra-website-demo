@@ -436,15 +436,17 @@ const SOCIAL_LINKS = [
 ];
 
 const FOOTER_BOTTOM_LINKS = [
-  { title: "پرسش‌های متداول", href: "/faq" },
+  { title: "پرسش‌های متداول", href: "/FAQ" },
   { title: "نقشه سایت", href: "/sitemap" },
-  { title: "قوانین و شرایط استفاده", href: "/terms" },
+  { title: "قوانین و شرایط استفاده", href: "/terms-of-service" },
 ];
 
 export default function Footer({
   hideBanner = false,
+  buttontext = "مشاهده دمو رایگان",
 }: {
   hideBanner?: boolean;
+  buttontext?: string;
 }) {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
@@ -495,7 +497,10 @@ export default function Footer({
           </div>
 
           {/* Title Section - Responsive sizing and spacing */}
-          <div className="relative z-10 flex flex-col items-center gap-3 sm:gap-4 md:gap-5 w-full max-w-[90%] sm:max-w-[540px] md:max-w-[600px] lg:max-w-[640px] xl:max-w-[672px] mx-auto pt-8 sm:pt-10 md:pt-12 lg:pt-14 xl:pt-[60px] px-4">
+          <div
+            className="relative z-10 flex flex-col items-center gap-3 sm:gap-4 md:gap-5 w-full max-w-[90%] sm:max-w-[540px] 
+          md:max-w-[600px] lg:max-w-[640px] xl:max-w-[715px] mx-auto pt-8 sm:pt-10 md:pt-12 lg:pt-14 xl:pt-[60px] px-4"
+          >
             {/* Main Title - Responsive font sizes */}
             <h1 className="text-xl sm:text-2xl md:text-[28px] lg:text-[32px] xl:text-[36px] font-semibold leading-tight sm:leading-[32px] md:leading-[40px] lg:leading-[48px] xl:leading-[56px] text-white text-center w-full">
               از حسابداری ساده تا{" "}
@@ -510,9 +515,14 @@ export default function Footer({
 
           {/* Button Section - Responsive sizing and positioning */}
           <div className="relative z-10 flex justify-center items-center mt-6 sm:mt-8 md:mt-10 lg:mt-12 xl:mt-[60px] px-4">
-            <button className="w-[140px] sm:w-[150px] btn-shine md:w-[160px] lg:w-[170px] xl:w-[178px] h-10 sm:h-11 md:h-12 px-4 sm:px-5 py-2 sm:py-[14px] bg-[#EF7C00] rounded-lg sm:rounded-xl flex items-center justify-center text-white text-sm sm:text-base md:body-3 font-medium hover:bg-[#EF7C00]/90 transition-colors">
-              مشاهده دمو رایگان
-            </button>
+            <CustomButton
+              variant="secondaryFilled"
+              size="gi"
+              className="btn-shine"
+              // className="w-[140px] sm:w-[150px] btn-shine md:w-[160px] lg:w-[170px] xl:w-[178px] h-10 sm:h-11 md:h-12 px-4 sm:px-5 py-2 sm:py-[14px] bg-[#EF7C00] rounded-lg sm:rounded-xl flex items-center justify-center text-white text-sm sm:text-base md:body-3 font-medium hover:bg-[#EF7C00]/90 transition-colors"
+            >
+              {buttontext ? buttontext : "مشاهده دمو رایگان"}
+            </CustomButton>
           </div>
         </div>
       )}
@@ -783,7 +793,7 @@ export default function Footer({
         {/* End Section - Responsive padding and layout - MATCHES NAVBAR WIDTH */}
         <div className="w-full bg-background-100 border-t border-[#D2D5DB]">
           <div className="w-full max-w-full sm:max-w-xl md:max-w-2xl lg:max-w-4xl xl:max-w-[1160px] 2xl:max-w-[1416px] mx-auto px-4 sm:px-6 md:px-8">
-            <div className="flex flex-col md:flex-row-reverse justify-between items-center gap-4 sm:gap-5 md:gap-8 lg:gap-12 xl:gap-[603px] py-4 sm:py-5 md:py-[26px] min-h-[72px] sm:min-h-[78px] md:min-h-[82px]">
+            <div className="flex flex-col md:flex-row-reverse justify-between items-center gap-4 sm:gap-5 md:gap-8 lg:gap-12 xl:gap-[530px] py-4 sm:py-5 md:py-[26px] min-h-[72px] sm:min-h-[78px] md:min-h-[82px]">
               {/* Footer Bottom Links - Responsive gap and layout */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 md:gap-5 justify-center md:justify-start">
                 {FOOTER_BOTTOM_LINKS.map((link) => (

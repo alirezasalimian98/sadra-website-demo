@@ -37,7 +37,7 @@ function NavigationMenuList({
       data-slot="navigation-menu-list"
       className={cn(
         "group flex flex-1 list-none items-center justify-center gap-1",
-        className,
+        className
       )}
       {...props}
     />
@@ -63,7 +63,7 @@ const navigationMenuTriggerStyle = cva(
   hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground 
   disabled:pointer-events-none disabled:opacity-50 data-[state=open]:hover:bg-accent 
   data-[state=open]:text-accent-foreground data-[state=open]:focus:bg-accent data-[state=open]:bg-accent/50 
-  focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1`,
+  focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1`
 );
 
 function NavigationMenuTrigger({
@@ -80,7 +80,7 @@ function NavigationMenuTrigger({
       className={cn(
         navigationMenuTriggerStyle(),
         "group text-grey-700 gap-1 font-normal text-[14px]",
-        className,
+        className
       )}
       {...props}
     >
@@ -129,7 +129,7 @@ function NavigationMenuContent({
           group-data-[viewport=false]/navigation-menu:duration-200 
           **:data-[slot=navigation-menu-link]:focus:ring-0 
           **:data-[slot=navigation-menu-link]:focus:outline-none `,
-        className,
+        className
       )}
       {...props}
     />
@@ -144,10 +144,10 @@ function NavigationMenuViewport({
     <div
       className={cn(
         `
-        absolute left-0 -top-10 isolate z-50 flex w-full justify-center
+        absolute left-0 -top-10 isolate flex w-full justify-center
         overflow-visible
         pointer-events-none
-        `,
+        `
       )}
     >
       <NavigationMenuPrimitive.Viewport
@@ -172,9 +172,9 @@ function NavigationMenuViewport({
           /* box styling */
           relative mt-0
           h-[var(--radix-navigation-menu-viewport-height)]
-          w-full  overflow-hidden
+          w-full  overflow-hidden 
         `,
-          className,
+          className
         )}
         {...props}
       />
@@ -197,7 +197,7 @@ function NavigationMenuLink({
          [&_svg:not([class*='text-'])]:text-muted-foreground 
          flex flex-col gap-1 rounded-sm p-2 text-sm transition-all 
          outline-none focus-visible:ring-[3px] focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4`,
-        className,
+        className
       )}
       {...props}
     />
@@ -213,7 +213,7 @@ function NavigationMenuIndicator({
       data-slot="navigation-menu-indicator"
       className={cn(
         "data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden",
-        className,
+        className
       )}
       {...props}
     >

@@ -4,6 +4,100 @@
 @import "leaflet/dist/leaflet.css";
 
 /* =========================================
+   CUSTOM FONTS - NOORA
+   ========================================= */
+
+/* Noora Variable Font - Standard */
+@font-face {
+  font-family: "Noora";
+  src: url("/fonts/Variable/Noora-VF[DSTY,wght].woff2")
+    format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Noora Variable Font - Farsi Numerals (FD) */
+@font-face {
+  font-family: "Noora-FD";
+  src: url("/fonts/Variable/Farsinumeral/Noora-FD-VF[DSTY,wght].woff2")
+    format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fallback: Noora Static Fonts for better browser support */
+@font-face {
+  font-family: "Noora";
+  src: url("/fonts/Webfonts/woff2/Noora-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noora";
+  src: url("/fonts/Webfonts/woff2/Noora-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noora";
+  src: url("/fonts/Webfonts/woff2/Noora-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noora";
+  src: url("/fonts/Webfonts/woff2/Noora-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Noora-FD Static Fonts (Farsi Numerals) */
+@font-face {
+  font-family: "Noora-FD";
+  src: url("/fonts/Webfonts/woff2/Farsinumeral/Noora-FD-Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noora-FD";
+  src: url("/fonts/Webfonts/woff2/Farsinumeral/Noora-FD-Medium.woff2")
+    format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noora-FD";
+  src: url("/fonts/Webfonts/woff2/Farsinumeral/Noora-FD-SemiBold.woff2")
+    format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noora-FD";
+  src: url("/fonts/Webfonts/woff2/Farsinumeral/Noora-FD-Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================
    1. LIGHT THEME DEFINITIONS
    ========================================= */
 :root {
@@ -163,11 +257,12 @@
    ========================================= */
 @theme {
   /* Font Family Configuration */
-  /* Using Vazirmatn as fallback until Noora-FD is added */
+  /* Using Noora-FD for Farsi numerals, Noora as fallback */
   --font-sans:
-    "Vazirmatn", "Tahoma", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-noora: "Vazirmatn", "Tahoma", sans-serif;
+    "Noora-FD", "Noora", "Vazirmatn", "Tahoma", ui-sans-serif, system-ui,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+  --font-noora: "Noora-FD", "Noora", "Vazirmatn", "Tahoma", sans-serif;
   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --color-primary-main: var(--primary-main, #0f2a60);
@@ -712,6 +807,134 @@
 }
 
 /* =========================================
+   PAGE COMPONENTS STYLES
+   ========================================= */
+
+/* Common Hero Section Styles */
+.hero-rtl {
+  direction: rtl;
+}
+
+@media (max-width: 992px) {
+  .hero-rtl section {
+    min-height: auto;
+  }
+
+  .hero-rtl h1 {
+    font-size: 22px;
+    line-height: 34px;
+  }
+
+  .hero-rtl p {
+    font-size: 14px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-rtl .container > div {
+    align-items: flex-start;
+    text-align: right;
+  }
+}
+
+/* Video Card Fade-In Animation */
+@keyframes video-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: video-fade-in 0.4s ease-out;
+}
+
+/* Product Pricing Section Animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Hide Scrollbar Utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Customer Reviews Section Animations */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-left {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+}
+
+@keyframes slide-out-right {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-in-out;
+}
+
+.animate-slide-out-left {
+  animation: slide-out-left 0.3s ease-in-out;
+}
+
+.animate-slide-out-right {
+  animation: slide-out-right 0.3s ease-in-out;
+}
+
+/* About Certificates & Memberships Animation */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
    ACCORDION ANIMATIONS
    ========================================= */
 
@@ -872,23 +1095,35 @@ html {
   }
 }
 
-/* Fix NavigationMenu hover gap issue */
-[data-radix-navigation-menu-viewport] {
-  pointer-events: auto;
+/* =========================================
+   NAVBAR DROPDOWN ANIMATION - Custom
+   ========================================= */
+@keyframes slide-down-navbar {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-100% - 76px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Add invisible hover bridge between trigger and content */
-.navigation-menu-triggers::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 20px;
-  pointer-events: auto;
+@keyframes slide-up-navbar {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(-100% - 76px));
+  }
 }
 
-/* Ensure smooth transition without gap */
-[data-state="open"] > .navigation-menu-triggers::after {
-  display: block;
+.animate-slide-down-navbar {
+  animation: slide-down-navbar 0.5s ease-out forwards;
+}
+
+.animate-slide-up-navbar {
+  animation: slide-up-navbar 0.5s ease-out forwards;
 }

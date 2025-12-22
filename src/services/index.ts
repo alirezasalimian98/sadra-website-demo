@@ -1,4 +1,4 @@
-// AUTO-GENERATED BARREL - 2025-12-16T17:16:20.989Z
+// AUTO-GENERATED BARREL - 2025-12-18T16:08:45.422Z
 // Run scripts/auto-barrel.js to regenerate
 
-export * from "./api";
+export * from './api';

@@ -43,3 +43,9 @@ next-env.d.ts
 
 *storybook.log
 storybook-static
+
+# Documentation files
+BLOG_SETUP_GUIDE.md
+BLOG_FEATURES_SUMMARY.md
+HOW_TO_SWITCH_TO_WORDPRESS_API.md
+QUICK_START.md

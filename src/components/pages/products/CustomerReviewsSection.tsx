@@ -341,53 +341,6 @@ const CustomerReviewsSection = () => {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes slide-in {
-          from {
-            opacity: 0;
-            transform: translateX(0);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-
-        @keyframes slide-out-left {
-          from {
-            opacity: 1;
-            transform: translateX(0);
-          }
-          to {
-            opacity: 0;
-            transform: translateX(-50px);
-          }
-        }
-
-        @keyframes slide-out-right {
-          from {
-            opacity: 1;
-            transform: translateX(0);
-          }
-          to {
-            opacity: 0;
-            transform: translateX(50px);
-          }
-        }
-
-        .animate-slide-in {
-          animation: slide-in 0.3s ease-in-out;
-        }
-
-        .animate-slide-out-left {
-          animation: slide-out-left 0.3s ease-in-out;
-        }
-
-        .animate-slide-out-right {
-          animation: slide-out-right 0.3s ease-in-out;
-        }
-      `}</style>
     </section>
   );
 };

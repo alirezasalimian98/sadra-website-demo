@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useParallaxScroll } from "@/hooks/useParallaxScroll";
+import { useResponsiveAnimation } from "@/hooks/useResponsiveAnimation";
 
 interface Service {
   id: string;
@@ -55,12 +55,20 @@ const SERVICES: Service[] = [
 export function ServicesSection() {
   const firstServiceId = SERVICES[0]?.id || null;
   const [hoveredCard, setHoveredCard] = useState<string | null>(firstServiceId);
-  // const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { ref: parallaxRef } = useParallaxScroll({
-    strength: 500, // total travel => about -50..+50
-    maxOffset: 200, // hard cap
-    axis: "y",
-    target: "firstChild",
+
+  // Use parallax on 2xl+, fade-in on smaller screens
+  const { ref: parallaxRef } = useResponsiveAnimation({
+    parallax: {
+      strength: 500,
+      maxOffset: 200,
+      axis: "y",
+      target: "firstChild",
+    },
+    fadeIn: {
+      threshold: 0.1,
+      duration: 800,
+      delay: 0,
+    },
   });
 
   return (

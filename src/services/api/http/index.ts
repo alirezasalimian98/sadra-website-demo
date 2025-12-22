@@ -1,4 +1,4 @@
-// AUTO-GENERATED BARREL - 2025-12-16T17:16:20.986Z
+// AUTO-GENERATED BARREL - 2025-12-18T16:08:45.421Z
 // Run scripts/auto-barrel.js to regenerate
 
-export * from "./clients";
+export * from './clients';

@@ -14,7 +14,7 @@ import AboutCertificatesSection from "@/components/pages/about/About Certificate
 export default function AboutPage() {
   return (
     <main
-      className="min-h-screen bg-background-50 flex flex-col gap-20  "
+      className="min-h-screen bg-background-50 flex flex-col gap-20 "
       dir="rtl"
     >
       <AboutHero />

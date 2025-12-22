@@ -182,7 +182,7 @@ export function AboutGradientMapSection() {
       ref={floatingEnterRef}
       dir="rtl"
       className={cn(
-        "relative w-[1920px] overflow-hidden",
+        "relative w-full overflow-hidden",
         // section height (match your design; tune if needed)
         "h-[720px] md:h-[860px] lg:h-[962px]",
         // background image

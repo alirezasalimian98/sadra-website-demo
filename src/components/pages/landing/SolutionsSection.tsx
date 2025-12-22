@@ -197,7 +197,7 @@ export function SolutionsSection() {
       )}
     >
       <div className="w-full max-w-[390px] sm:max-w-xl md:max-w-[640px] lg:max-w-4xl xl:max-w-[1160px] 2xl:max-w-[1416px] mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-12 items-start">
+        <div className="flex flex-col xl:flex-row gap-10 lg:gap-12 items-start">
           {/* Right Side - Title and CTA */}
           <div className="flex flex-col items-end gap-10 w-full lg:w-[455px] flex-shrink-0">
             {/* Title Section */}

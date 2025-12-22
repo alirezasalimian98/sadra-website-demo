@@ -35,16 +35,20 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <head>
-        {/* Google Fonts - Vazirmatn (temporary until Noora-FD is added) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        {/* Preload Noora fonts for better performance */}
         <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
+          rel="preload"
+          href="/fonts/Variable/Farsinumeral/Noora-FD-VF[DSTY,wght].woff2"
+          as="font"
+          type="font/woff2"
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          href="/fonts/Variable/Noora-VF[DSTY,wght].woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
       </head>
       <body

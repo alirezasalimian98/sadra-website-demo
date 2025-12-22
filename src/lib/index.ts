@@ -1,6 +1,6 @@
-// AUTO-GENERATED BARREL - 2025-12-16T17:16:20.963Z
+// AUTO-GENERATED BARREL - 2025-12-18T16:08:45.401Z
 // Run scripts/auto-barrel.js to regenerate
 
-export * from "./product-pages";
-export * from "./products";
-export * from "./utils";
+export * from './product-pages';
+export * from './products';
+export * from './utils';

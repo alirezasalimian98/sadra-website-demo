@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { useParallaxScroll } from "@/hooks/useParallaxScroll";
+import { useResponsiveAnimation } from "@/hooks/useResponsiveAnimation";
 
 // Menu items data
 interface MenuItem {
@@ -198,16 +198,25 @@ const CONTENT_DATA: Record<string, ContentData> = {
   },
 };
 
+console.log(JSON.stringify(CONTENT_DATA));
+
 export function ActivityAreasSection() {
   const [activeItem, setActiveItem] = useState<string>("financial");
   const currentContent = CONTENT_DATA[activeItem] || CONTENT_DATA.financial;
-  // const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
 
-  const { ref: parallaxRef } = useParallaxScroll({
-    strength: 800, // total travel => about -50..+50
-    maxOffset: 500, // hard cap
-    axis: "y",
-    target: "firstChild",
+  // Use parallax on 2xl+, fade-in on smaller screens
+  const { ref: parallaxRef } = useResponsiveAnimation({
+    parallax: {
+      strength: 800,
+      maxOffset: 500,
+      axis: "y",
+      target: "firstChild",
+    },
+    fadeIn: {
+      threshold: 0.1,
+      duration: 800,
+      delay: 0,
+    },
   });
 
   return (

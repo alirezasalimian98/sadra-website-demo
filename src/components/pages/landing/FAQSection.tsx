@@ -228,7 +228,7 @@ export default function ProductFAQ() {
         isVisible && "animate-zoom-in"
       )}
     >
-      <div className="w-full max-w-[1416px] mx-auto px-4 md:px-6 lg:px-8">
+      <div className="w-full max-w-[1416px] mx-auto px-4 md:px-46 lg:px-42">
         {/* Container - matches Figma: flex-col, items-start, gap-60px */}
         <div className="flex flex-col items-start gap-[60px] w-full">
           {/* Title Section - matches Figma: flex-col, items-end, gap-20px */}

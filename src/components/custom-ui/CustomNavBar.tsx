@@ -82,7 +82,7 @@ export function CustomNavBar() {
   return (
     <NavigationMenu
       className="flex justify-between border border-primary-main rounded-3xl px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 bg-white-main text-grey-700 
-    h-[56px] sm:h-[60px] md:h-[68px] relative xl:justify-start items-center w-full transition-all duration-300 ease-in-out"
+    h-[56px] sm:h-[60px] md:h-[68px] relative xl:justify-start items-center w-full transition-all duration-300 ease-in-out z-9999990"
     >
       <Link href="/" aria-label="صفحه اصلی صدرا" className="shrink-0">
         {isDark ? (

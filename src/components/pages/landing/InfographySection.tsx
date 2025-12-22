@@ -3,10 +3,9 @@
 import Image from "next/image";
 import { CustomButton } from "@/components/custom-ui";
 import { useTheme } from "next-themes";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
-import { useParallaxLayers } from "@/hooks/useParallaxLayers";
-import { useParallaxEnterStop } from "@/hooks/useParallaxEnterStop";
+import { useResponsiveParallaxLayers } from "@/hooks/useResponsiveParallaxLayers";
+import { useResponsiveParallaxEnterStop } from "@/hooks/useResponsiveParallaxEnterStop";
 
 interface DataPoint {
   value: string;
@@ -38,18 +37,35 @@ const DESCRIPTION =
 export function InfographySection() {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
-  // const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
-  const { container, floating } = useParallaxLayers({
-    container: { strength: 200, maxOffset: 100 }, // slower
-    floating: { strength: 500, maxOffset: 200 }, // faster
-    // container: { strength: 40, maxOffset: 30 }, // slower
-    // floating: { strength: 120, maxOffset: 70 }, // faster
+
+  // Use parallax layers on 2xl+, fade-in on smaller screens
+  const { container } = useResponsiveParallaxLayers({
+    parallax: {
+      strength: 200,
+      floatStrength: 500,
+    },
+    fadeIn: {
+      threshold: 0.1,
+      duration: 800,
+      containerDelay: 0,
+      floatingDelay: 200,
+    },
   });
-  const { ref: floatingEnterRef } = useParallaxEnterStop({
-    from: 400, // start more bottom (try 420–700)
-    ease: 0.2, // slower + smoother (try 0.02–0.06)
-    startAtVH: 0.995, // start very near bottom
-    endAtVH: 0.45, // when it should be basically settled
+
+  // Use enter/stop parallax on 2xl+, simple fade-in on smaller screens
+  const { ref: floatingEnterRef } = useResponsiveParallaxEnterStop({
+    parallax: {
+      from: 400,
+      ease: 0.2,
+      startAtVH: 0.995,
+      endAtVH: 0.45,
+    },
+    fadeIn: {
+      threshold: 0.2,
+      duration: 1000,
+      delay: 400,
+      startY: 80,
+    },
   });
 
   return (
@@ -64,7 +80,13 @@ export function InfographySection() {
       {/* Main Banner Container */}
       <div
         ref={container}
-        className="relative w-full min-h-[468px] md:h-[468px] rounded-[40px] overflow-visible"
+        className="relative w-full 
+        min-h-[800px]
+        sm:min-h-[650px]
+        md:min-h-[600px]
+        lg:min-h-[600px]
+        xl:min-h-[468px] xl:h-[468px]
+        rounded-[40px] overflow-visible"
       >
         {/* Gradient Background */}
         <div
@@ -108,47 +130,90 @@ export function InfographySection() {
           </div>
         </div>
 
-        {/* Left Side - Floating Data Box (Overlapping the banner) */}
+        {/* Left Side - Floating Data Box */}
         <div
           ref={floatingEnterRef}
-          className="absolute left-4 md:left-8 lg:left-[120px] 
-        -top-[134px] w-[90%] sm:w-[400px] md:w-[454px] max-w-[454px] 
-        h-[520px] bg-white-main dark:bg-[#0F172A] rounded-[20px] 
-        shadow-[0px_2px_6px_rgba(0,0,0,0.32)] p-6 z-20 border border-primary-main"
+          className="absolute 
+          left-4 top-8 max-sm:-top-[250px]
+          sm:left-8 sm:-top-[250px]
+          md:left-[60px] md:-top-[130px]
+          2xl:left-[120px] xl:-top-[134px]
+          w-[calc(100%-2rem)]
+          sm:w-[calc(100%-4rem)]
+          md:w-[776px]
+          xl:w-[90%] xl:max-w-[454px]
+          h-auto
+          md:h-[276px]
+          xl:h-[520px]
+          bg-white-main dark:bg-[#0F172A] rounded-[20px] 
+          shadow-[0px_2px_6px_rgba(0,0,0,0.32)] 
+          p-4 sm:p-6 md:p-6
+          z-20 
+          xl:border xl:border-primary-main"
         >
-          <div className="flex flex-col items-center gap-4 w-full">
+          {/* Data container - 2x2 grid below xl, vertical stack on xl+ */}
+          <div
+            className="flex flex-col md:flex-row md:flex-wrap justify-center items-start content-center 
+          gap-4 md:gap-y-10 md:gap-x-4 
+          xl:flex-col xl:gap-4
+          w-full relative isolate"
+          >
             {DATA_POINTS.map((point, index) => (
-              <div key={index} className="flex flex-col items-center w-full">
-                <div className="flex flex-col items-center gap-0 w-full">
-                  {/* Value */}
-                  <div className="w-full h-[61px] flex items-end justify-center">
-                    <p className="h1 text-grey-700  text-center leading-[59px]">
-                      {point.value}
-                    </p>
-                  </div>
-                  {/* Label */}
-                  <div className="w-full h-[33px] flex items-center justify-center">
-                    <p className="h4 text-grey-700  text-center">
-                      {point.label}
-                    </p>
-                  </div>
+              <div
+                key={index}
+                className="flex flex-col items-center 
+                w-full 
+                md:w-[356px] md:min-w-[300px] md:flex-1
+                xl:w-full
+                relative"
+                style={{ order: index, zIndex: index }}
+              >
+                {/* Value */}
+                <div className="w-full h-[61px] flex items-end justify-center">
+                  <p className="text-[36px] font-semibold leading-[59px] text-grey-700 text-center">
+                    {point.value}
+                  </p>
                 </div>
-                {/* Separator Line (except for last item) */}
+                {/* Label */}
+                <div className="w-full h-[33px] flex items-center justify-center">
+                  <p className="text-[20px] font-medium leading-[32px] text-grey-700 text-center">
+                    {point.label}
+                  </p>
+                </div>
+
+                {/* Mobile separator (vertical stack on mobile and xl+) */}
                 {index < DATA_POINTS.length - 1 && (
-                  <div className="w-full h-px bg-grey-400 dark:bg-grey-600 mt-4" />
+                  <div className="w-full h-px bg-grey-400 dark:bg-grey-600 mt-4 md:hidden xl:block" />
                 )}
               </div>
             ))}
+
+            {/* Vertical separator line between columns (md to lg only, not xl+) */}
+            <div
+              className="hidden md:block xl:hidden absolute left-1/2 top-0 bottom-0 w-px h-[228px] bg-grey-400"
+              style={{ transform: "translateX(-50%)" }}
+            />
+
+            {/* Horizontal separator line between rows (md to lg only, not xl+) */}
+            <div
+              className="hidden md:block xl:hidden absolute left-0 right-0 top-1/2 h-px bg-grey-400"
+              style={{ transform: "translateY(-50%)" }}
+            />
           </div>
         </div>
 
         {/* Content Container - Right Side */}
         <div
           className="relative z-10 flex flex-col items-start justify-center h-full
-         px-4 md:px-6 lg:px-12 py-8 lg:py-0 min-h-[468px]"
+          px-4 pt-[270px]
+          sm:pt-[230px] sm:px-6
+          md:pt-[320px] md:px-8
+          lg:pt-[157px] lg:px-10
+          xl:pt-0 xl:px-12 xl:py-0
+          min-h-[468px]"
         >
           {/* About Content */}
-          <div className="flex flex-col items-start gap-6 w-full lg:w-[560px] ">
+          <div className="flex flex-col items-start gap-6 w-full lg:w-full xl:max-w-[560px]">
             {/* Title */}
             <div className="flex flex-col items-center gap-1 w-[151px]">
               <h1 className="h1 text-white-main dark:text-[#0F172A] text-center">

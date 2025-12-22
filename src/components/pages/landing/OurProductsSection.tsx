@@ -9,7 +9,7 @@ import { useTheme } from "next-themes";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { PRODUCTS } from "@/lib/products"; // Import shared data
 import Link from "next/link";
-import { useParallaxScroll } from "@/hooks/useParallaxScroll";
+import { useResponsiveAnimation } from "@/hooks/useResponsiveAnimation";
 
 interface Product {
   label: string;
@@ -159,7 +159,7 @@ export function OurProductsSection() {
       {
         threshold: [0, 0.1, 0.5, 0.9, 1],
         rootMargin: "0px",
-      },
+      }
     );
 
     observer.observe(section);
@@ -203,7 +203,7 @@ export function OurProductsSection() {
         {
           threshold: 0.5,
           root: productsContainerRef.current,
-        },
+        }
       );
 
       observer.observe(ref);
@@ -215,15 +215,19 @@ export function OurProductsSection() {
     };
   }, []);
 
-  // const { ref: animationRef, isVisible } = useScrollAnimation({
-  //   threshold: 0.1,
-  // });
-
-  const { ref: parallaxRef } = useParallaxScroll({
-    strength: 300, // total travel => about -50..+50
-    maxOffset: 100, // hard cap
-    axis: "y",
-    target: "firstChild",
+  // Use parallax on 2xl+, fade-in on smaller screens
+  const { ref: parallaxRef } = useResponsiveAnimation({
+    parallax: {
+      strength: 300,
+      maxOffset: 100,
+      axis: "y",
+      target: "firstChild",
+    },
+    fadeIn: {
+      threshold: 0.1,
+      duration: 800,
+      delay: 0,
+    },
   });
 
   return (
@@ -234,7 +238,7 @@ export function OurProductsSection() {
       // }}
       ref={parallaxRef}
       className={cn(
-        "relative w-full py-0 md:py-16 lg:py-20  min-h-screen overflow-y-clip ",
+        "relative w-full py-0 md:py-16 lg:py-20  min-h-screen overflow-y-clip "
         // isVisible && "animate-slide-right-rotate"
       )}
     >
@@ -282,7 +286,7 @@ export function OurProductsSection() {
             <div className="relative">
               {/* FIXED IMAGE CONTAINER - Only visible on lg and above */}
               <div className="hidden lg:block">
-                <div className="absolute left-0 top-0 w-full pointer-events-none z-0">
+                <div className="absolute left-0 top-0 md:top-10 sm:top-10  2xl:top-30 lg:top-0 w-full pointer-events-none z-0">
                   <div className="flex justify-end items-start w-full px-8 xl:px-12 2xl:px-0">
                     {/* Responsive image container - scales smoothly */}
                     <div className="relative lg:w-[340px] lg:h-[306px] xl:w-[400px] xl:h-[360px] 2xl:w-[456px] 2xl:h-[411px]">
@@ -298,7 +302,7 @@ export function OurProductsSection() {
                               "object-contain transition-opacity duration-700 ease-in-out",
                               index === activeProductIndex
                                 ? "opacity-100"
-                                : "opacity-0",
+                                : "opacity-0"
                             )}
                           />
                         ))}
@@ -323,7 +327,7 @@ export function OurProductsSection() {
                                 "rounded-lg drop-shadow-lg object-cover transition-opacity duration-700",
                                 index === activeProductIndex
                                   ? "opacity-100"
-                                  : "opacity-0",
+                                  : "opacity-0"
                               )}
                             />
                           ))}
@@ -355,9 +359,9 @@ export function OurProductsSection() {
                     className={cn(
                       "flex flex-col w-full items-start",
                       "lg:flex-row-reverse lg:justify-between lg:items-start",
-                      "lg:snap-start min-h-[500px] md:min-h-[550px] lg:min-h-[600px]",
-                      "py-8 md:py-12 lg:py-0 gap-6 md:gap-8 lg:gap-6 xl:gap-10 2xl:gap-16",
-                      "border-0 shadow-none bg-transparent",
+                      "lg:snap-start min-h-[500px] md:min-h-[550px] lg:min-h-[800px]",
+                      "py-8 md:py-12 lg:py-30 gap-6 md:gap-8 lg:gap-6 xl:gap-10 2xl:gap-16",
+                      "border-0 shadow-none bg-transparent"
                     )}
                   >
                     {/* Mobile & Tablet Image - Smaller to show background shape */}
@@ -395,7 +399,7 @@ export function OurProductsSection() {
                       className={cn(
                         "flex flex-col px-5 items-end gap-6 md:gap-8 lg:gap-10 w-full",
                         "lg:flex-1 lg:max-w-[350px] xl:max-w-[480px] 2xl:max-w-[650px]",
-                        "relative z-10",
+                        "relative z-10"
                       )}
                     >
                       <div className="flex flex-col items-end gap-3 md:gap-4 lg:gap-5 w-full">

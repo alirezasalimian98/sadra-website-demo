@@ -9,7 +9,7 @@ export function AboutHero({ className }: { className?: string }) {
   return (
     <section
       className={cn(
-        "relative isolate min-h-[528px] flex items-center overflow-hidden text-white rtl",
+        "hero-rtl relative isolate min-h-[528px] flex items-center overflow-hidden text-white",
         className,
       )}
       style={{
@@ -18,14 +18,7 @@ export function AboutHero({ className }: { className?: string }) {
     >
       {/* Background vector placeholder - replace with your real SVG later */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        {/* <div
-          className="absolute left-0 top-0 h-[528px] w-[780px] mix-blend-soft-light"
-          style={{
-            background:
-              "linear-gradient(0deg, rgba(217,217,217,0.03), rgba(217,217,217,0.03)), rgba(217,217,217,0.03)",
-          }}
-          aria-hidden
-        /> */}
+        
         <Image
           width={780}
           height={528}
@@ -72,31 +65,6 @@ export function AboutHero({ className }: { className?: string }) {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .rtl {
-          direction: rtl;
-        }
-        @media (max-width: 992px) {
-          section {
-            min-height: auto;
-          }
-          h1 {
-            font-size: 22px;
-            line-height: 34px;
-          }
-          p {
-            font-size: 14px;
-            line-height: 26px;
-          }
-        }
-        @media (max-width: 576px) {
-          .container > div {
-            align-items: flex-start;
-            text-align: right;
-          }
-        }
-      `}</style>
     </section>
   );
 }

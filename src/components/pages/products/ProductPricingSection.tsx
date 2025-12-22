@@ -8,9 +8,6 @@ import { cn } from "@/lib";
 import { useTheme } from "next-themes";
 
 const ProductPricingSection = () => {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
-    "yearly",
-  );
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
@@ -325,7 +322,7 @@ const ProductPricingSection = () => {
                       "flex flex-row justify-center items-center px-5 py-4 gap-2.5 rounded-xl transition-all duration-300 flex-1 ",
                       activeTab === index
                         ? "btn-feature-gradient text-white"
-                        : "bg-transparent border border-grey-300 text-grey-700 hover:border-primary-main hover:text-primary-main",
+                        : "bg-transparent border border-grey-300 text-grey-700 hover:border-primary-main hover:text-primary-main"
                     )}
                   >
                     {plan.tabLabel}
@@ -395,28 +392,6 @@ const ProductPricingSection = () => {
           </div>
         </div>
       </div>
-      {/* Custom Animations */}
-      <style jsx>{`
-        @keyframes slideInRight {
-          from {
-            opacity: 0;
-            transform: translateX(-20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
     </section>
   );
 };

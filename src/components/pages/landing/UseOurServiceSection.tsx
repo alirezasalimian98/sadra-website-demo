@@ -176,7 +176,7 @@ export default function UseOurServiceSection() {
         isVisible && "animate-fade-slide-scale"
       )}
     >
-      <div className="w-full max-w-[1416px] mx-auto px-4 md:px-6 lg:px-8">
+      <div className="w-full max-w-[1416px] mx-auto px-4 md:px-46 lg:px-42 xl:px-40 2xl:px-0">
         <div className="flex flex-col items-end gap-[60px] w-full">
           <div className="flex flex-col items-end gap-5 w-full">
             <p className="body-3 text-[14px] font-normal leading-6 text-grey-600 text-right w-full">
@@ -196,18 +196,7 @@ export default function UseOurServiceSection() {
           </div>
 
           <div className="flex flex-col items-center gap-12 w-full pr-4">
-            <div className="flex flex-col lg:flex-row-reverse items-center lg:items-start gap-6 w-full">
-              <div className="relative w-full lg:w-[697px] h-[383px] shrink-0 rounded-xl overflow-hidden bg-transparent">
-                <Image
-                  src={currentImage}
-                  alt={SERVICE_STEPS[activeStep]?.title || "Service Step"}
-                  fill
-                  className="object-contain transition-opacity duration-500 rounded-xl"
-                  priority={activeStep === 0}
-                  // sizes="(max-width: 1024px) 100vw, 697px"
-                />
-              </div>
-
+            <div className="flex flex-col xl:flex-row items-center lg:items-start gap-6 w-full">
               <div className="flex flex-col items-start gap-5 w-full lg:w-[679px] relative">
                 {SERVICE_STEPS.map((step, index) => {
                   const isActive = activeStep === index;
@@ -258,6 +247,16 @@ export default function UseOurServiceSection() {
                     </div>
                   );
                 })}
+              </div>
+              <div className="relative w-full lg:w-[697px] h-[383px] shrink-0 rounded-xl overflow-hidden bg-transparent">
+                <Image
+                  src={currentImage}
+                  alt={SERVICE_STEPS[activeStep]?.title || "Service Step"}
+                  fill
+                  className="object-contain transition-opacity duration-500 rounded-xl"
+                  priority={activeStep === 0}
+                  // sizes="(max-width: 1024px) 100vw, 697px"
+                />
               </div>
             </div>
 
