@@ -73,7 +73,7 @@ export function CreateUpdateExample() {
     description: "",
   });
 
-  const { mutate, isLoading, isSuccess, isError, error } =
+  const { mutate, isPending, isSuccess, isError, error } =
     useCreateOrUpdateModule({
       onSuccess: (response) => {
         console.log("Success:", response.message);
@@ -139,10 +139,10 @@ export function CreateUpdateExample() {
 
         <button
           type="submit"
-          disabled={isLoading}
+          disabled={isPending}
           className="px-6 py-3 bg-blue-600 text-white rounded disabled:bg-gray-400"
         >
-          {isLoading ? "Saving..." : "Save Content"}
+          {isPending ? "Saving..." : "Save Content"}
         </button>
 
         {isSuccess && (
@@ -254,7 +254,7 @@ export function FullCRUDExample() {
   } = useSadraModule<HeroContent>(MODULE_NAMES.HERO_SECTION);
 
   // Update content mutation
-  const { mutate, isLoading: isSaving } = useCreateOrUpdateModule({
+  const { mutate, isPending: isSaving } = useCreateOrUpdateModule({
     onSuccess: () => {
       alert("Content updated successfully!");
       setIsEditing(false);
