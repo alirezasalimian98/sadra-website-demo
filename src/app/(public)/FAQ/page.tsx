@@ -1,7 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { FAQCategories, FAQHero } from "@/components";
+import dynamic from "next/dynamic";
+
+const FAQHero = dynamic(
+  () => import("@/components").then((mod) => ({ default: mod.FAQHero })),
+  { ssr: false }
+);
+
+const FAQCategories = dynamic(
+  () => import("@/components").then((mod) => ({ default: mod.FAQCategories })),
+  { ssr: false }
+);
 
 export default function FAQPage() {
   const [searchQuery, setSearchQuery] = useState("");

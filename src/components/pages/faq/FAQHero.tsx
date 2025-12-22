@@ -20,7 +20,7 @@ const CATEGORIES = [
   { id: "terms", label: "قوانین و شرایط" },
 ];
 
-export function FAQhero({
+export function FAQHero({
   className,
   searchQuery,
   onSearchChange,
@@ -94,4 +94,4 @@ export function FAQhero({
   );
 }
 
-export default FAQhero;
+export default FAQHero;

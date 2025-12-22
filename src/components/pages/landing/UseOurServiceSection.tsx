@@ -196,7 +196,7 @@ export default function UseOurServiceSection() {
           </div>
 
           <div className="flex flex-col items-center gap-12 w-full pr-4">
-            <div className="flex flex-col xl:flex-row items-center lg:items-start gap-6 w-full">
+            <div className="flex flex-col  xl:flex-row items-center lg:items-start gap-6 w-full">
               <div className="flex flex-col items-start gap-5 w-full lg:w-[679px] relative">
                 {SERVICE_STEPS.map((step, index) => {
                   const isActive = activeStep === index;

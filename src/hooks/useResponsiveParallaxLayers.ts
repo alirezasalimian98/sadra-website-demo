@@ -37,14 +37,24 @@ export function useResponsiveParallaxLayers(opts: Options = {}) {
     floatingDelay = 200,
   } = fadeIn;
 
+  // Map simple parallax options to useParallaxLayers format
+  const parallaxOptions = {
+    container: {
+      strength: parallax.strength,
+    },
+    floating: {
+      strength: parallax.floatStrength,
+    },
+  };
+
   // Always use parallax hooks
-  const parallaxHooks = useParallaxLayers(parallax);
+  const parallaxHooks = useParallaxLayers(parallaxOptions);
 
   // Fade-in animation for smaller screens (< 2xl)
   useEffect(() => {
     const container = containerRef.current;
     const floating = floatingRef.current;
-    
+
     if (!container) return;
 
     const mediaQuery = window.matchMedia("(max-width: 1535px)");
@@ -72,12 +82,12 @@ export function useResponsiveParallaxLayers(opts: Options = {}) {
               if (entry.isIntersecting) {
                 container.style.opacity = "1";
                 container.style.transform = "translateY(0)";
-                
+
                 if (floating) {
                   floating.style.opacity = "1";
                   floating.style.transform = "translateY(0)";
                 }
-                
+
                 observerRef.current?.disconnect();
               }
             });
@@ -127,4 +137,3 @@ export function useResponsiveParallaxLayers(opts: Options = {}) {
 
   return { container, floating };
 }
-
